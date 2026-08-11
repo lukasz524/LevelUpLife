@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questownik</title>
+<meta name="description" content="Twoje życie jako gra RPG — questy dzienne, tygodniowe i miesięczne.">
+<meta name="theme-color" content="#0F1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-medal" id="hudMedal">
+    <span class="hud-level" id="hudLevel">1</span>
+    <span class="hud-level-label">POZIOM</span>
+  </div>
+  <div class="hud-info">
+    <div class="hud-top">
+      <span class="hud-name">Questownik</span>
+      <span class="hud-streak" id="hudStreak" title="Seria dni z pełnym wyczyszczeniem">🔥 0</span>
+    </div>
+    <div class="xpbar"><div class="xpbar-fill" id="xpFill"></div></div>
+    <div class="hud-xp" id="hudXp">0 / 100 XP</div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- DZIŚ -->
+  <section class="panel" id="panel-daily">
+    <div class="panel-head">
+      <h2>Questy dzienne</h2>
+      <span class="deadline" id="dailyDeadline">—</span>
+    </div>
+    <p class="panel-sub">Nowa lista każdego ranka. Masz czas do północy.</p>
+    <div class="quest-list" id="listDaily"></div>
+    <div class="clear-banner" id="dailyBanner" hidden>✨ Dzień wyczyszczony! Seria rośnie.</div>
+  </section>
+
+  <!-- TYDZIEŃ -->
+  <section class="panel" id="panel-weekly" hidden>
+    <div class="panel-head">
+      <h2>Questy tygodniowe</h2>
+      <span class="deadline" id="weeklyDeadline">—</span>
+    </div>
+    <p class="panel-sub">Nowa lista w każdy poniedziałek.</p>
+    <div class="quest-list" id="listWeekly"></div>
+    <div class="clear-banner" id="weeklyBanner" hidden>🏆 Tydzień wyczyszczony!</div>
+  </section>
+
+  <!-- MIESIĄC -->
+  <section class="panel" id="panel-monthly" hidden>
+    <div class="panel-head">
+      <h2>Questy miesięczne</h2>
+      <span class="deadline" id="monthlyDeadline">—</span>
+    </div>
+    <p class="panel-sub">Nowa lista pierwszego dnia miesiąca. Największe wyzwania, największe nagrody.</p>
+    <div class="quest-list" id="listMonthly"></div>
+    <div class="clear-banner" id="monthlyBanner" hidden>👑 Miesiąc wyczyszczony! Legenda.</div>
+  </section>
+
+  <!-- ALBUM -->
+  <section class="panel" id="panel-album" hidden>
+    <div class="panel-head"><h2>Album kart</h2><span class="deadline" id="albumCount">0 / 0</span></div>
+    <p class="panel-sub">Karty zdobywasz za kamienie milowe: poziomy, serie i liczbę ukończonych questów.</p>
+    <div class="album-grid" id="albumGrid"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="panel" id="panel-profile" hidden>
+    <div class="panel-head"><h2>Karta postaci</h2></div>
+    <div class="profile-summary">
+      <div class="stat-big"><span id="pLevel">1</span><label>Poziom</label></div>
+      <div class="stat-big"><span id="pXp">0</span><label>Suma XP</label></div>
+      <div class="stat-big"><span id="pDone">0</span><label>Questy</label></div>
+      <div class="stat-big"><span id="pBest">0</span><label>Rekord serii</label></div>
+    </div>
+    <h3 class="attrs-title">Atrybuty</h3>
+    <div class="attrs" id="attrs"></div>
+    <h3 class="attrs-title">Dane</h3>
+    <div class="data-actions">
+      <button class="btn" id="btnExport">Zapisz kopię danych</button>
+      <button class="btn" id="btnImport">Wczytaj kopię</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button class="btn btn-danger" id="btnReset">Zresetuj postać</button>
+    </div>
+    <p class="fineprint">Postęp zapisuje się w tej przeglądarce. Rób kopię danych, jeśli zmieniasz urządzenie.</p>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab is-active" data-tab="daily"><span class="tab-ico">☀️</span>Dziś</button>
+  <button class="tab" data-tab="weekly"><span class="tab-ico">🗓️</span>Tydzień</button>
+  <button class="tab" data-tab="monthly"><span class="tab-ico">🌙</span>Miesiąc</button>
+  <button class="tab" data-tab="album"><span class="tab-ico">🃏</span>Album</button>
+  <button class="tab" data-tab="profile"><span class="tab-ico">🧙</span>Profil</button>
+</nav>
+
+<!-- Modal karty -->
+<div class="modal" id="cardModal" hidden>
+  <div class="modal-box">
+    <div class="modal-card" id="modalCard"></div>
+    <button class="btn btn-primary" id="modalClose">Do albumu!</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="quests.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

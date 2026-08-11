@@ -1,0 +1,15 @@
+{
+  "name": "Questownik",
+  "short_name": "Questownik",
+  "description": "Twoje życie jako gra RPG — questy dzienne, tygodniowe i miesięczne.",
+  "lang": "pl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F1220",
+  "theme_color": "#0F1220",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
